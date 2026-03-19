@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valencia Ortiz - BIS 31</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <ul class="navbar">
+  <li><a href="index.html">Home</a></li>
+  <li><a href="PHPLoops.html">PHP Loops</a></li>
+  <li><a href="PHPApp.html">PHP Application</a></li>
+</ul>
+</body>
+</head>
+<body>
+    <header>
+        <img src="yor.jpg" alt="Logo" class="logo">
+        <h1>BIS 31 PHP Application Assignment</h1>
+        <p class="intro">
+            Welcome to my PHP Application assignment page! Here we will generate a random coin 
+            toss. We will also write a series PHP scripts to generate a random number for each 
+            of the following range of values.
+        </p>
+    </header>
+
+<section class="bio" style="margin-top: 20px;">
+    <h2>PHP Application</h2>
+
+    
+    <h3>Random Coin Toss</h3>
+    <div id="coin" class="problem"></div>
+    <button onclick="coinToss()">Run Coin Toss Again</button>
+
+    <hr>
+
+    
+    <h3>Random Number Generator</h3>
+    <div id="random1" class="problem"></div>
+    <div id="random2" class="problem"></div>
+    <div id="random3" class="problem"></div>
+    <button onclick="runRandoms()">Generate New Numbers</button>
+
+<script>
+    // Random Coin Toss (100 tosses)
+    function coinToss() {
+        let heads = 0;
+        let tails = 0;
+
+        for (let i = 1; i <= 100; i++) {
+            let flip = Math.floor(Math.random() * 2);
+
+            if (flip === 1) {
+                heads++;
+            } else {
+                tails++;
+            }
+        }
+
+        document.getElementById("coin").innerHTML =
+            "<strong>Results (100 tosses):</strong><br>" +
+            "Heads: " + heads + "<br>" +
+            "Tails: " + tails;
+    }
+
+    // Random Number Generators
+    function random1() {
+        let num = Math.floor(Math.random() * 27) + 1;
+        document.getElementById("random1").innerHTML =
+            "<strong>Range 1–27:</strong> " + num;
+    }
+
+    function random2() {
+        let num = Math.floor(Math.random() * 178) + 1;
+        document.getElementById("random2").innerHTML =
+            "<strong>Range 1–178:</strong> " + num;
+    }
+
+    function random3() {
+        let num = Math.floor(Math.random() * 600) + 1;
+        document.getElementById("random3").innerHTML =
+            "<strong>Range 1–600:</strong> " + num;
+    }
+
+    // Run all random generators together
+    function runRandoms() {
+        random1();
+        random2();
+        random3();
+    }
+
+    // Run everything on page load
+    window.onload = function() {
+        coinToss();
+        runRandoms();
+    };
+</script>
+
+<script src="cursor.js"></script>
+
+</body>
+</html>

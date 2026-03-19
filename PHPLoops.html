@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valencia Ortiz - BIS 31</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <ul class="navbar">
+  <li><a href="index.html">Home</a></li>
+  <li><a href="PHPLoops.html">PHP Loops</a></li>
+  <li><a href="PHPApp.html">PHP Application</a></li>
+</ul>
+</body>
+</head>
+<body>
+    <header>
+        <img src="loid.jpg" alt="Logo" class="logo">
+        <h1>BIS 31 PHP Loops Assignment</h1>
+        <p class="intro">
+            Welcome to my PHP Loops assignment page! Here, you will find solutions to 
+            various loop problems using PHP.
+        </p>
+    </header>
+
+
+     <section class="bio" style="margin-top: 20px;">
+        <h2>PHP Loop Problems</h2>
+
+        <div id="problem1" class="problem"></div>
+        <div id="problem2" class="problem"></div>
+        <div id="problem3" class="problem"></div>
+        <div id="problem4" class="problem"></div>
+        <div id="problem5" class="problem"></div>
+
+    <script>
+        // Problem 1: For loop to print numbers 1 to 18
+        function problem1() {
+            let result = "";
+            for (let i = 1; i <= 18; i++) {
+                result += i + " ";
+            }
+            document.getElementById("problem1").innerHTML = 
+                "<strong>Numbers 1 to 18:</strong> " + result;
+        }
+
+        // Problem 2: While loop to print numbers 1 to 27
+        function problem2() {
+            let result = "";
+            let i = 1;
+            while (i <= 27) {
+                result += i + " ";
+                i++;
+            }
+            document.getElementById("problem2").innerHTML = 
+                "<strong>Numbers 1 to 27:</strong> " + result;
+        }
+
+        // Problem 3: Do-while loop to print numbers 1 to 15
+        function problem3() {
+            let result = "";
+            let i = 1;
+            do {
+                result += i + " ";
+                i++;
+            } while (i <= 15);
+            document.getElementById("problem3").innerHTML = 
+                "<strong>Numbers 1 to 15:</strong> " + result;
+        }
+
+        // Problem 4: Sum of all odd numbers from 2 to 21
+        function problem4() {
+            let sum = 0;
+            let oddNumbers = [];
+            
+            for (let i = 2; i <= 21; i++) {
+                if (i % 2 !== 0) {
+                    sum += i;
+                    oddNumbers.push(i);
+                }
+            }
+            
+            document.getElementById("problem4").innerHTML = 
+                "<strong>Odd numbers from 2 to 21:</strong> " + oddNumbers.join(" + ") + 
+                "<br><strong>Sum:</strong> " + sum;
+        }
+
+        // Problem 5: Product of all even numbers from 3 to 17
+        function problem5() {
+            let product = 1;
+            let evenNumbers = [];
+            
+            for (let i = 3; i <= 17; i++) {
+                if (i % 2 === 0) {
+                    product *= i;
+                    evenNumbers.push(i);
+                }
+            }
+            
+            document.getElementById("problem5").innerHTML = 
+                "<strong>Even numbers from 3 to 17:</strong> " + evenNumbers.join(" × ") + 
+                "<br><strong>Product:</strong> " + product;
+        }
+
+        // Execute all functions when page loads
+        window.onload = function() {
+            problem1();
+            problem2();
+            problem3();
+            problem4();
+            problem5();
+        };
+    </script>
+    </section>
+    <script src="cursor.js"></script>
+</body>
+</html>
